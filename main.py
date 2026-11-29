@@ -75,15 +75,24 @@ def import_from_goodreads() -> None:
         close_database_connection(connection)
 
 
+def start_app():
+    raise NotImplementedError("Error: App capability has not been implemented yet!")
+
+
 @click.command()
 @click.option(
     "--goodreads_import", is_flag=True, help="Import reading data from goodreads."
 )
-def main(goodreads_import: bool) -> None:
+@click.option("--app", is_flag=True, help="Startup the app.")
+def main(goodreads_import: bool, app: bool) -> None:
+
+    if goodreads_import and app:
+        raise ValueError("Error: Only one flag can be chosen!")
+
     if goodreads_import:
         import_from_goodreads()
     else:
-        print("Temp code")
+        start_app()
 
 
 def close_database_connection(connection: sqlite3.Connection) -> None:
