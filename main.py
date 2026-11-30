@@ -86,8 +86,8 @@ def start_app():
 @click.option("--app", is_flag=True, help="Startup the app.")
 def main(goodreads_import: bool, app: bool) -> None:
 
-    if goodreads_import and app:
-        raise ValueError("Error: Only one flag can be chosen!")
+    if (goodreads_import and app) or not (goodreads_import or app):
+        raise ValueError("Error: Exactly one flag must be chosen!")
 
     if goodreads_import:
         import_from_goodreads()
