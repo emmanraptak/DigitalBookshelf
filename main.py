@@ -64,14 +64,19 @@ def add_book(connection: sqlite3.Connection, book: Book) -> None:
 
 def import_from_goodreads(path_to_goodreads_export: str) -> None:
 
-    # TODO: Verify that the path is valid and give helpful error message
+    if not path_to_goodreads_export.endswith(".csv"):
+        raise ValueError("Goodreads export must be a CSV file!")
+
+    path = Path(path_to_goodreads_export)
+
+    if not path.exists():
+        raise OSError(f"{path_to_goodreads_export} is not a valid path!")
 
     connection = connect_to_database()
     if connection is not None:
         create_books_table(connection)
 
-        # Test code for now
-        books = convert_gr_export(Path(path_to_goodreads_export))
+        books = convert_gr_export(path)
         for book in books:
             add_book(connection, book)
 
@@ -79,7 +84,7 @@ def import_from_goodreads(path_to_goodreads_export: str) -> None:
 
 
 def start_app():
-    raise NotImplementedError("Error: App capability has not been implemented yet!")
+    raise NotImplementedError("App capability has not been implemented yet!")
 
 
 @click.command()
@@ -93,7 +98,7 @@ def main(goodreads_import: str, app: bool) -> None:
 
     if (goodreads_import != None and app) or not (goodreads_import != None or app):
         raise ValueError(
-            "Error: Exactly one entrypoint of --goodreads_import or --app must be chosen!"
+            "Exactly one entrypoint of --goodreads_import or --app must be chosen!"
         )
 
     if goodreads_import:
