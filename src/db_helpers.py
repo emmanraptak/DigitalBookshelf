@@ -5,7 +5,8 @@ from .book import Book
 
 PATH_TO_DB = Path("./data/bookshelf.db")
 
-def connect_to_database() -> sqlite3.Connection:
+
+def connect() -> sqlite3.Connection:
 
     connection = None
 
@@ -16,16 +17,17 @@ def connect_to_database() -> sqlite3.Connection:
         print("Attempting to connect to the database...")
         connection = sqlite3.connect(str(PATH_TO_DB))
 
-    except sqlite3.Error as error:    
+    except sqlite3.Error as error:
         print("Error connecting to database:", error)
 
-    finally: 
+    finally:
         print("Database connected to successfully!")
-    
+
     return connection
 
+
 def create_books_table(connection: sqlite3.Connection) -> None:
-    
+
     # TODO: generalise status based on user input
     # TODO: wrap this call
 
@@ -46,11 +48,13 @@ def create_books_table(connection: sqlite3.Connection) -> None:
 
     connection.commit()
 
-def close_database_connection(connection: sqlite3.Connection) -> None:
-    
+
+def close_connection(connection: sqlite3.Connection) -> None:
+
     print("Attemping to close connection to the database...")
     connection.close()
     print("Connection to database succesfully closed!")
+
 
 def add_book(connection: sqlite3.Connection, book: Book) -> None:
 
@@ -58,5 +62,5 @@ def add_book(connection: sqlite3.Connection, book: Book) -> None:
 
     cursor.execute(
         "INSERT INTO BOOKS (title, author, isbn10, isbn13, year_published) VALUES (?, ?, ?, ?, ?)",
-        (book.title, book.author, book.isbn10, book.isbn13, book.year_published)
+        (book.title, book.author, book.isbn10, book.isbn13, book.year_published),
     )
