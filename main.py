@@ -62,13 +62,16 @@ def add_book(connection: sqlite3.Connection, book: Book) -> None:
     )
 
 
-def import_from_goodreads() -> None:
+def import_from_goodreads(path_to_goodreads_export: str) -> None:
+
+    # TODO: Verify that the path is valid and give helpful error message
+
     connection = connect_to_database()
     if connection is not None:
         create_books_table(connection)
 
         # Test code for now
-        books = convert_gr_export(Path("goodreads_library_export.csv"))
+        books = convert_gr_export(Path(path_to_goodreads_export))
         for book in books:
             add_book(connection, book)
 
@@ -81,16 +84,20 @@ def start_app():
 
 @click.command()
 @click.option(
-    "--goodreads_import", is_flag=True, help="Import reading data from goodreads."
+    "--goodreads_import",
+    type=str,
+    help="Import reading data from goodreads. Example: uv run main.py --goodreads_import PATH_TO_EXPORTED_CSV",
 )
 @click.option("--app", is_flag=True, help="Startup the app.")
-def main(goodreads_import: bool, app: bool) -> None:
+def main(goodreads_import: str, app: bool) -> None:
 
-    if (goodreads_import and app) or not (goodreads_import or app):
-        raise ValueError("Error: Exactly one flag must be chosen!")
+    if (goodreads_import != None and app) or not (goodreads_import != None or app):
+        raise ValueError(
+            "Error: Exactly one entrypoint of --goodreads_import or --app must be chosen!"
+        )
 
     if goodreads_import:
-        import_from_goodreads()
+        import_from_goodreads(goodreads_import)
     else:
         start_app()
 
