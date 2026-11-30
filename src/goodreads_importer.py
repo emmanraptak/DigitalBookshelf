@@ -5,7 +5,15 @@ import pandas as pd
 from .book import Book
 
 # These should align with the columns in the SQL table
-DATA_TO_KEEP = ['Title', 'Author', 'ISBN', 'ISBN13', 'Original Publication Year', 'Bookshelves']
+DATA_TO_KEEP = [
+    "Title",
+    "Author",
+    "ISBN",
+    "ISBN13",
+    "Original Publication Year",
+    "Bookshelves",
+]
+
 
 def convert_gr_export(path_to_export: Path) -> list[Book]:
     """
@@ -18,12 +26,13 @@ def convert_gr_export(path_to_export: Path) -> list[Book]:
     Returns:
         list[Book]: List of Book objects constructed from the export.
     """
-    
+
     df_raw = pd.read_csv(path_to_export)
-    books_raw = df_raw[DATA_TO_KEEP].to_dict('records')
+    books_raw = df_raw[DATA_TO_KEEP].to_dict("records")
 
     books = [_convert_data_to_book(book_info) for book_info in books_raw]
     return books
+
 
 def _convert_data_to_book(book_info: dict) -> Book:
     """
@@ -37,12 +46,12 @@ def _convert_data_to_book(book_info: dict) -> Book:
     """
 
     book = Book(
-        title=book_info['Title'],
-        author=book_info['Author'],
-        isbn10=book_info['ISBN'],
-        isbn13=book_info['ISBN13'],
-        year_published=book_info['Original Publication Year'],
-        status=None
-        )
+        title=book_info["Title"],
+        author=book_info["Author"],
+        isbn10=book_info["ISBN"],
+        isbn13=book_info["ISBN13"],
+        year_published=book_info["Original Publication Year"],
+        status=None,
+    )
 
     return book
