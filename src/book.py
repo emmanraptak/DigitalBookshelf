@@ -3,8 +3,16 @@ from .reading_status import ReadingStatus
 
 class Book:
     """Basic book class"""
-    
-    def __init__(self, title: str, author: str, isbn10: int, isbn13: int, year_published: int, status: ReadingStatus):
+
+    def __init__(
+        self,
+        title: str,
+        author: str,
+        isbn10: str,
+        isbn13: str,
+        year_published: int,
+        status: ReadingStatus,
+    ):
         self._title = title
         self._author = author
         self._isbn10 = isbn10
