@@ -6,16 +6,16 @@ from .book import Book
 PATH_TO_DB = Path("./data/bookshelf.db")
 
 
-def connect() -> sqlite3.Connection:
+def connect(path_to_db=PATH_TO_DB) -> sqlite3.Connection:
 
     connection = None
 
-    if not PATH_TO_DB.exists():
-        Path(PATH_TO_DB).parent.mkdir(parents=True, exist_ok=True)
+    if not path_to_db.exists():
+        Path(path_to_db).parent.mkdir(parents=True, exist_ok=True)
 
     try:
         print("Attempting to connect to the database...")
-        connection = sqlite3.connect(str(PATH_TO_DB))
+        connection = sqlite3.connect(str(path_to_db))
 
     except sqlite3.Error as error:
         print("Error connecting to database:", error)
